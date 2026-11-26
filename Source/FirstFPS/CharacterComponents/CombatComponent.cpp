@@ -24,13 +24,13 @@ UCombatComponent::UCombatComponent()
 
 void UCombatComponent::PickupAmmo(EWeaponType WeaponType, int32 AmmoAmount)
 {
-	/** ´¦ÀíCharacterÊ°È¡µ¯Ò©µÄÂß¼­ */
+	/** å¤„ç†Characteræ‹¾å–å¼¹è¯çš„é€»è¾‘ */
 	if (CarriedAmmoMap.Contains(WeaponType)) {
 		CarriedAmmoMap[WeaponType] += AmmoAmount;
-		UpdateCarriedAmmo(); // ¸üĞÂHUDÖĞµÄ ±¸ÓÃµ¯Ò©Êı ÏÔÊ¾
+		UpdateCarriedAmmo(); // æ›´æ–°HUDä¸­çš„ å¤‡ç”¨å¼¹è¯æ•° æ˜¾ç¤º
 	}
 	if (EquippedWeapon && EquippedWeapon->IsMagEmpty() && EquippedWeapon->GetWeaponType() == WeaponType) {
-		// Èç¹û µ±Ç°Weapon ²¢ÎŞµ¯Ò©, ÇÒ Ê°È¡µÄµ¯Ò© Óë µ±Ç°Weapon ÀàĞÍÏà¶ÔÓ¦, Ôò×Ô¶¯×°µ¯
+		// å¦‚æœ å½“å‰Weapon å¹¶æ— å¼¹è¯, ä¸” æ‹¾å–çš„å¼¹è¯ ä¸ å½“å‰Weapon ç±»å‹ç›¸å¯¹åº”, åˆ™è‡ªåŠ¨è£…å¼¹
 		Reloading();
 	}
 }
@@ -65,9 +65,9 @@ void UCombatComponent::SetAiming(bool bIsAiming)
 
 void UCombatComponent::ServerSetAiming_Implementation(bool bIsAiming)
 {
-	bAiming = bIsAiming; // Server ½«¸üĞÂµÄ bAiming ¸´ÖÆ¸ø ÆäËûClients (±äÁ¿¸´ÖÆ)
+	bAiming = bIsAiming; // Server å°†æ›´æ–°çš„ bAiming å¤åˆ¶ç»™ å…¶ä»–Clients (å˜é‡å¤åˆ¶)
 	if (Character) {
-		// ´Ë´¦Ö»ĞŞ¸Ä Server ÉÏµÄÈ¨ÍşÒÆ¶¯ËÙ¶ÈMaxWalkSpeed (ÆäÓàClientsÉÏµÄ¶ÔÓ¦Character¸±±¾²»ÊÜÓ°Ïì, ÒòÎªÃ»ÓĞ±ØÒª)
+		// æ­¤å¤„åªä¿®æ”¹ Server ä¸Šçš„æƒå¨ç§»åŠ¨é€Ÿåº¦MaxWalkSpeed (å…¶ä½™Clientsä¸Šçš„å¯¹åº”Characterå‰¯æœ¬ä¸å—å½±å“, å› ä¸ºæ²¡æœ‰å¿…è¦)
 		Character->GetCharacterMovement()->MaxWalkSpeed = (bIsAiming ? AimWalkSpeed : BaseWalkSpeed);
 	}
 }
@@ -81,9 +81,9 @@ void UCombatComponent::OnRep_Aiming()
 void UCombatComponent::FireButtonPressed(bool bPressed)
 {
 	if (EquippedWeapon == nullptr) return;
-	/* Èç¹ûÎäÆ÷Á¬Ğø¿ª»ğ, bPressed»áÒ»Ö±±£³ÖÎªtrue. Êı¾İÍ¬²½½öÔÚ×´Ì¬±ä»¯Ê±²Å»á´¥·¢. Òò´ËÊ¹ÓÃRepNotify, Ïà¹Øº¯ÊıÖ»»á´¥·¢Ò»´Î, ÎŞ·¨Âú×ã"Á¬Ğø¿ª»ğ"Ğ§¹û */
-	/* ½â¾ö°ì·¨: ¶à²¥RPC. ÔÚ Server ¶Ëµ÷ÓÃÒ»¸ö NetMulticast RPC Ê±, Ëü»áÔÚ Server ºÍ ËùÓĞClients ÉÏÖ´ĞĞ */
-	bFireButtonPressed = bPressed; // ÈÃ CombatComponent ÖªµÀÍæ¼ÒÊÇ·ñ°´×Å¿ª»ğ¼ü (ÔÚClient±¾µØÉèÖÃ)
+	/* å¦‚æœæ­¦å™¨è¿ç»­å¼€ç«, bPressedä¼šä¸€ç›´ä¿æŒä¸ºtrue. æ•°æ®åŒæ­¥ä»…åœ¨çŠ¶æ€å˜åŒ–æ—¶æ‰ä¼šè§¦å‘. å› æ­¤ä½¿ç”¨RepNotify, ç›¸å…³å‡½æ•°åªä¼šè§¦å‘ä¸€æ¬¡, æ— æ³•æ»¡è¶³"è¿ç»­å¼€ç«"æ•ˆæœ */
+	/* è§£å†³åŠæ³•: å¤šæ’­RPC. åœ¨ Server ç«¯è°ƒç”¨ä¸€ä¸ª NetMulticast RPC æ—¶, å®ƒä¼šåœ¨ Server å’Œ æ‰€æœ‰Clients ä¸Šæ‰§è¡Œ */
+	bFireButtonPressed = bPressed; // è®© CombatComponent çŸ¥é“ç©å®¶æ˜¯å¦æŒ‰ç€å¼€ç«é”® (åœ¨Clientæœ¬åœ°è®¾ç½®)
 	if (bFireButtonPressed) {
 		Fire();
 	}
@@ -94,38 +94,36 @@ void UCombatComponent::Fire()
 	if (CanFire()) {
 		bCanFire = false;
 
-		/* ±¾µØ»úÆ÷: °´ÏÂ¿ª»ğ¼üÊ±, ×¼ĞÇÀ©É¢ */
+		/* æœ¬åœ°æœºå™¨: æŒ‰ä¸‹å¼€ç«é”®æ—¶, å‡†æ˜Ÿæ‰©æ•£ */
 		if (EquippedWeapon) {
 			CrosshairShootingFactor = 20.f;
 		}
 
-		/* ²ÎÊıHitTarget: ÓÃÓÚ´«ÈëLine TraceÄ¿±êµã */
-		LocalFire(HitTarget);  // ±¾µØ¿ª»ğĞ§¹û: ÈÃ¿ª»ğ·´À¡Á¢¼´·¢Éú(Character¿ª»ğ¶¯×÷;Weapon¿ª»ğ¶¯»­), ÎŞĞèÍ¨¹ıMulticast·µ»ØÀ´Ö´ĞĞ
-		ServerFire(HitTarget); // ÈÃ´¦ÓÚ Server »ò Î´¿ØÖÆ¸ÃCharacterµÄClients µÄCharacter, ²¥·Å¿ª»ğÌØĞ§
+		/* å‚æ•°HitTarget: ç”¨äºä¼ å…¥Line Traceç›®æ ‡ç‚¹ */
+		LocalFire(HitTarget);  // æœ¬åœ°å¼€ç«æ•ˆæœ: è®©å¼€ç«åé¦ˆç«‹å³å‘ç”Ÿ(Characterå¼€ç«åŠ¨ä½œ;Weaponå¼€ç«åŠ¨ç”»), æ— éœ€é€šè¿‡Multicastè¿”å›æ¥æ‰§è¡Œ
+		ServerFire(HitTarget); // è®©å¤„äº Server æˆ– æœªæ§åˆ¶è¯¥Characterçš„Clients çš„Character, æ’­æ”¾å¼€ç«ç‰¹æ•ˆ
 
-		StartFireTimer(); // ¸ø FireTimer ×¢²áÒ»¸ö¼ÆÊ±Æ÷
+		StartFireTimer(); // ç»™ FireTimer æ³¨å†Œä¸€ä¸ªè®¡æ—¶å™¨
 	}
 }
 
 void UCombatComponent::ServerFire_Implementation(const FVector_NetQuantize& TraceHitTarget)
 {
-	MulticastFire(TraceHitTarget); // P.S. ËùÓĞ»úÆ÷¾ùÊ¹ÓÃServer´«À´µÄÍ¬Ò»¸öTraceHitTarget!
+	MulticastFire(TraceHitTarget); // P.S. æ‰€æœ‰æœºå™¨å‡ä½¿ç”¨Serverä¼ æ¥çš„åŒä¸€ä¸ªTraceHitTarget!
 }
 
 void UCombatComponent::MulticastFire_Implementation(const FVector_NetQuantize& TraceHitTarget)
 {
-	/* LocalFire() ÔÚ ±¾µØClinet¿ØÖÆµÄCharacter ÉÏÒÑ¾­Ö´ĞĞ¹ı. Òò´Ë Server Multicast Ê±, ÎŞĞèÖØ¸´Ö´ĞĞ (·ÀÖ¹¿ª»ğÌØĞ§²¥·ÅÁ½´Î) */
-	if (Character && Character->IsLocallyControlled() && !Character->HasAuthority()) return;
-	
-	/* ´¦ÓÚ Server »ò Î´¿ØÖÆ¸ÃCharacterµÄClients ÖĞ, ´¥·¢LocalFire() */
-	LocalFire(TraceHitTarget);
+	/* LocalFire() åœ¨ æœ¬åœ°Clinetæ§åˆ¶çš„Character ä¸Šå·²ç»æ‰§è¡Œè¿‡. å› æ­¤ Server Multicast æ—¶, æ— éœ€é‡å¤æ‰§è¡Œ (é˜²æ­¢å¼€ç«ç‰¹æ•ˆæ’­æ”¾ä¸¤æ¬¡) */
+	if (Character && Character->IsLocallyControlled()) return;
+	LocalFire(TraceHitTarget); /* å¤„äº æœªæ§åˆ¶è¯¥Characterçš„Clients ä¸­, è§¦å‘LocalFire() */
 }
 
 void UCombatComponent::LocalFire(const FVector_NetQuantize& TraceHitTarget)
 {
 	if (Character && EquippedWeapon && CombatState == ECombatState::ECS_Unoccupied) {
-		Character->PlayFireMontage(bAiming);  // ²¥·Å Charcater µÄ¿ª»ğ¶¯×÷
-		EquippedWeapon->Fire(TraceHitTarget); // ²¥·Å Weapon µÄ¿ª»ğ¶¯»­, ´¦Àíµ¯Ò©ÏûºÄ
+		Character->PlayFireMontage(bAiming);  // æ’­æ”¾ Charcater çš„å¼€ç«åŠ¨ä½œ
+		EquippedWeapon->Fire(TraceHitTarget); // æ’­æ”¾ Weapon çš„å¼€ç«åŠ¨ç”», å¤„ç†å¼¹è¯æ¶ˆè€—
 	}
 }
 
@@ -133,9 +131,9 @@ void UCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
-	/* ½öÔÚ±¾µØ»úÆ÷´¦Àí */
+	/* ä»…åœ¨æœ¬åœ°æœºå™¨å¤„ç† */
 	if (Character && Character->IsLocallyControlled()) {
-		/* Ã¿Ö¡ÔÚ×¼ĞÇÎ»ÖÃ½øĞĞLine Trace, ²¢¼ÇÂ¼ÆäÄ¿±êµãÎ»ÖÃHitTarget */
+		/* æ¯å¸§åœ¨å‡†æ˜Ÿä½ç½®è¿›è¡ŒLine Trace, å¹¶è®°å½•å…¶ç›®æ ‡ç‚¹ä½ç½®HitTarget */
 		FHitResult HitResult;
 		TraceUnderCrosshairs(HitResult);
 		HitTarget = HitResult.ImpactPoint;
@@ -152,7 +150,7 @@ void UCombatComponent::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out
 	DOREPLIFETIME(UCombatComponent, EquippedWeapon);
 	DOREPLIFETIME(UCombatComponent, SecondaryWeapon);
 	DOREPLIFETIME(UCombatComponent, bAiming);
-	DOREPLIFETIME_CONDITION(UCombatComponent, CarriedAmmo, COND_OwnerOnly); // ½ö¸´ÖÆ¸ø¿ØÖÆ¸ÃÀàµÄClient, ÒÔ½ÚÊ¡´ø¿í
+	DOREPLIFETIME_CONDITION(UCombatComponent, CarriedAmmo, COND_OwnerOnly); // ä»…å¤åˆ¶ç»™æ§åˆ¶è¯¥ç±»çš„Client, ä»¥èŠ‚çœå¸¦å®½
 	DOREPLIFETIME(UCombatComponent, CombatState);
 }
 
@@ -161,30 +159,30 @@ void UCombatComponent::EquipWeapon(AWeapon* WeaponToEquip)
 	if (Character == nullptr || WeaponToEquip == nullptr) return;
 	if (CombatState != ECombatState::ECS_Unoccupied) return;
 
-	if (EquippedWeapon != nullptr && SecondaryWeapon == nullptr) { // Character ÒÑÓĞÖ÷ÎäÆ÷, µ«Ã»ÓĞ¸±ÎäÆ÷
+	if (EquippedWeapon != nullptr && SecondaryWeapon == nullptr) { // Character å·²æœ‰ä¸»æ­¦å™¨, ä½†æ²¡æœ‰å‰¯æ­¦å™¨
 		EquipSecondaryWeapon(WeaponToEquip);
 	}
-	else { // Character Ã»ÓĞ×°±¸ÈÎºÎÎäÆ÷ or Ö÷¸±ÎäÆ÷½ÔÒÑ×°±¸
+	else { // Character æ²¡æœ‰è£…å¤‡ä»»ä½•æ­¦å™¨ or ä¸»å‰¯æ­¦å™¨çš†å·²è£…å¤‡
 		EquipPrimaryWeapon(WeaponToEquip);
 	}
 }
 
 void UCombatComponent::SwapWeapons()
 {
-	if (CombatState != ECombatState::ECS_Unoccupied) return; // ¿ÉÑ¡: ×°Ìî×´Ì¬Ê±, ½ûÖ¹ÇĞ»»ÎäÆ÷
+	if (CombatState != ECombatState::ECS_Unoccupied) return; // å¯é€‰: è£…å¡«çŠ¶æ€æ—¶, ç¦æ­¢åˆ‡æ¢æ­¦å™¨
 
 	AWeapon* TempWeapon = EquippedWeapon;
 	EquippedWeapon = SecondaryWeapon;
 	SecondaryWeapon = TempWeapon;
 
-	/* Ö÷ÎäÆ÷ */
+	/* ä¸»æ­¦å™¨ */
 	EquippedWeapon->SetWeaponState(EWeaponState::EWS_Equipped);
 	AttachActorToRightHand(EquippedWeapon);
 	EquippedWeapon->SetHUDAmmo();
 	UpdateCarriedAmmo();
 	PlayEquipWeaponSound(EquippedWeapon);
 
-	/* ¸±ÎäÆ÷ */
+	/* å‰¯æ­¦å™¨ */
 	SecondaryWeapon->SetWeaponState(EWeaponState::EWS_EquippedSecondary);
 	AttacgActorToBack(SecondaryWeapon);
 }
@@ -195,13 +193,13 @@ void UCombatComponent::EquipPrimaryWeapon(AWeapon* WeaponToEquip)
 	EquippedWeapon = WeaponToEquip;
 	EquippedWeapon->SetWeaponState(EWeaponState::EWS_Equipped);
 	AttachActorToRightHand(EquippedWeapon);
-	/** Ã¿¸ö Actor ¶¼¿ÉÒÔÉèÖÃ Owner. Owner»áÓ°Ïì ¸ÃActor µÄ Server RPC¡¢OwnerOnly ±äÁ¿¸´ÖÆ... */
-	EquippedWeapon->SetOwner(Character); // Server µ÷ÓÃ SetOwner() ºó£¬Owner ×´Ì¬¿ÉÒÔ×Ô¶¯¸´ÖÆ
-	/* ×°±¸ĞÂWeaponÊ±, ¸üĞÂHUDµ¯Ò©ÊıÏÔÊ¾ */
+	/** æ¯ä¸ª Actor éƒ½å¯ä»¥è®¾ç½® Owner. Ownerä¼šå½±å“ è¯¥Actor çš„ Server RPCã€OwnerOnly å˜é‡å¤åˆ¶... */
+	EquippedWeapon->SetOwner(Character); // Server è°ƒç”¨ SetOwner() åï¼ŒOwner çŠ¶æ€å¯ä»¥è‡ªåŠ¨å¤åˆ¶
+	/* è£…å¤‡æ–°Weaponæ—¶, æ›´æ–°HUDå¼¹è¯æ•°æ˜¾ç¤º */
 	EquippedWeapon->SetHUDAmmo();
 	UpdateCarriedAmmo();
 	PlayEquipWeaponSound(EquippedWeapon);
-	/* ×Ô¶¯»»µ¯: ×°±¸Weaponºó, Èç¹ûWeaponÃ»ÓĞ×Óµ¯, Ö´ĞĞReloading() */
+	/* è‡ªåŠ¨æ¢å¼¹: è£…å¤‡Weaponå, å¦‚æœWeaponæ²¡æœ‰å­å¼¹, æ‰§è¡ŒReloading() */
 	if (EquippedWeapon->IsMagEmpty()) {
 		Reloading();
 	}
@@ -219,7 +217,7 @@ void UCombatComponent::EquipSecondaryWeapon(AWeapon* WeaponToEquip)
 void UCombatComponent::DropEquippedWeapon()
 {
 	if (EquippedWeapon) {
-		EquippedWeapon->Dropped(); // Èô×°±¸ĞÂWeaponÊ±, ÒÑ×°±¸Weapon, ÏÈ¶ªÆúÔ­ÓĞWeapon
+		EquippedWeapon->Dropped(); // è‹¥è£…å¤‡æ–°Weaponæ—¶, å·²è£…å¤‡Weapon, å…ˆä¸¢å¼ƒåŸæœ‰Weapon
 	}
 }
 
@@ -228,7 +226,7 @@ void UCombatComponent::AttachActorToRightHand(AActor* ActorToAttach)
 	if (Character == nullptr || Character->GetMesh() == nullptr || ActorToAttach == nullptr) return;
 	const USkeletalMeshSocket* HandSocket = Character->GetMesh()->GetSocketByName(FName("RightHandSocket"));
 	if (HandSocket) {
-		/** µ± Attach ·¢ÉúÔÚ Server µÄ replicated Actor ÉÏÊ±, UE»á°Ñ ¸ÃActor µÄ AttachmentReplication¸½×Å×´Ì¬ Í¬²½µ½ Clients */
+		/** å½“ Attach å‘ç”Ÿåœ¨ Server çš„ replicated Actor ä¸Šæ—¶, UEä¼šæŠŠ è¯¥Actor çš„ AttachmentReplicationé™„ç€çŠ¶æ€ åŒæ­¥åˆ° Clients */
 		HandSocket->AttachActor(ActorToAttach, Character->GetMesh());
 	}
 }
@@ -238,14 +236,14 @@ void UCombatComponent::AttacgActorToBack(AActor* ActorToAttach)
 	if (Character == nullptr || Character->GetMesh() == nullptr || ActorToAttach == nullptr) return;
 	const USkeletalMeshSocket* HandSocket = Character->GetMesh()->GetSocketByName(FName("BackSocket"));
 	if (HandSocket) {
-		/** µ± Attach ·¢ÉúÔÚ Server µÄ replicated Actor ÉÏÊ±, UE»á°Ñ ¸ÃActor µÄ AttachmentReplication¸½×Å×´Ì¬ Í¬²½µ½ Clients */
+		/** å½“ Attach å‘ç”Ÿåœ¨ Server çš„ replicated Actor ä¸Šæ—¶, UEä¼šæŠŠ è¯¥Actor çš„ AttachmentReplicationé™„ç€çŠ¶æ€ åŒæ­¥åˆ° Clients */
 		HandSocket->AttachActor(ActorToAttach, Character->GetMesh());
 	}
 }
 
 void UCombatComponent::PlayEquipWeaponSound(AWeapon* WeaponToEquip)
 {
-	// ²¥·Å×°±¸ÒôĞ§
+	// æ’­æ”¾è£…å¤‡éŸ³æ•ˆ
 	if (Character && WeaponToEquip && WeaponToEquip->EquipSound) {
 		UGameplayStatics::PlaySoundAtLocation(this, WeaponToEquip->EquipSound, Character->GetActorLocation());
 	}
@@ -254,8 +252,8 @@ void UCombatComponent::PlayEquipWeaponSound(AWeapon* WeaponToEquip)
 void UCombatComponent::Reloading()
 {
 	if (CarriedAmmo > 0 && CombatState != ECombatState::ECS_Reloading && !bLocallyReloading) {
-		bLocallyReloading = true; // ±¾µØ·ÀÖØÈë±êÖ¾: ÑÓ³Ù¹ı¸ßÊ±, ±ÜÃâCombatStateÎ´ÄÜ¼°Ê±Í¬²½µ½±¾µØ¿Í»§¶Ë(ÈÔÎªUnoccupied)¶øÖØ¸´×°Ìî¶¯×÷
-		HandleReloading();		  // ¿Í»§¶ËÔ¤²â: ±¾µØ»úÆ÷Á¢¿ÌÖ´ĞĞPlayReloadMontage()
+		bLocallyReloading = true; // æœ¬åœ°é˜²é‡å…¥æ ‡å¿—: å»¶è¿Ÿè¿‡é«˜æ—¶, é¿å…CombatStateæœªèƒ½åŠæ—¶åŒæ­¥åˆ°æœ¬åœ°å®¢æˆ·ç«¯(ä»ä¸ºUnoccupied)è€Œé‡å¤è£…å¡«åŠ¨ä½œ
+		HandleReloading();		  // å®¢æˆ·ç«¯é¢„æµ‹: æœ¬åœ°æœºå™¨ç«‹åˆ»æ‰§è¡ŒPlayReloadMontage()
 		ServerReloading();
 	}
 }
@@ -263,9 +261,9 @@ void UCombatComponent::Reloading()
 void UCombatComponent::ServerReloading_Implementation()
 {
 	if (Character == nullptr || EquippedWeapon == nullptr) return;
-	CombatState = ECombatState::ECS_Reloading; // Ö»ÓĞServer²ÅÄÜĞŞ¸ÄCombatState
+	CombatState = ECombatState::ECS_Reloading; // åªæœ‰Serveræ‰èƒ½ä¿®æ”¹CombatState
 	if (!Character->IsLocallyControlled()) {
-		HandleReloading(); // ±ÜÃâ Listen ServerÉÏ¿ØÖÆµÄ½ÇÉ« ÖØ¸´Ö´ĞĞ×°Ìî²Ù×÷
+		HandleReloading(); // é¿å… Listen Serverä¸Šæ§åˆ¶çš„è§’è‰² é‡å¤æ‰§è¡Œè£…å¡«æ“ä½œ
 	}
 }
 
@@ -278,7 +276,7 @@ void UCombatComponent::FinishReloading()
 		UpdateAmmoValues();
 	}
 	if (bFireButtonPressed) {
-		Fire(); // Èç¹ûÒ»Ö±°´×¡¿ª»ğ¼ü, »»µ¯Íê³É¼ÌĞø³ÖĞøÉä»÷ (ÒòÎª FireButtonPressed(bool bPressed) Ö»ÔÚ bPressed ±»¸Ä±äÊ±µ÷ÓÃ)
+		Fire(); // å¦‚æœä¸€ç›´æŒ‰ä½å¼€ç«é”®, æ¢å¼¹å®Œæˆç»§ç»­æŒç»­å°„å‡» (å› ä¸º FireButtonPressed(bool bPressed) åªåœ¨ bPressed è¢«æ”¹å˜æ—¶è°ƒç”¨)
 	}
 }
 
@@ -312,7 +310,7 @@ void UCombatComponent::OnRep_CombatState()
 		}
 		break;
 	case ECombatState::ECS_Reloading:
-		if (!Character->IsLocallyControlled()) HandleReloading(); // ±¾µØ»úÆ÷ÎŞĞèÖØ¸´Ö´ĞĞ×°Ìî²Ù×÷
+		if (!Character->IsLocallyControlled()) HandleReloading(); // æœ¬åœ°æœºå™¨æ— éœ€é‡å¤æ‰§è¡Œè£…å¡«æ“ä½œ
 		break;
 	case ECombatState::ECS_MAX:
 		break;
@@ -327,10 +325,10 @@ void UCombatComponent::HandleReloading()
 int32 UCombatComponent::AmountToReload()
 {
 	if (EquippedWeapon == nullptr) return 0;
-	int32 RoomInMag = EquippedWeapon->GetMagCapacity() - EquippedWeapon->GetAmmo(); // ¼ÆËãWeapon»¹¿É×°¶àÉÙµ¯Ò©
+	int32 RoomInMag = EquippedWeapon->GetMagCapacity() - EquippedWeapon->GetAmmo(); // è®¡ç®—Weaponè¿˜å¯è£…å¤šå°‘å¼¹è¯
 	if (CarriedAmmoMap.Contains(EquippedWeapon->GetWeaponType())) {
 		int32 AmountCarried = CarriedAmmoMap[EquippedWeapon->GetWeaponType()];
-		return FMath::Clamp(RoomInMag, 0, AmountCarried); // ²»ÄÜ³¬¹ı×ÔÉíĞ¯´øµÄ¸ÃÀàĞÍµ¯Ò©
+		return FMath::Clamp(RoomInMag, 0, AmountCarried); // ä¸èƒ½è¶…è¿‡è‡ªèº«æºå¸¦çš„è¯¥ç±»å‹å¼¹è¯
 	}
 	return 0;
 }
@@ -350,33 +348,33 @@ void UCombatComponent::UpdateCarriedAmmo()
 
 void UCombatComponent::TraceUnderCrosshairs(FHitResult& TraceHitResult)
 {
-	/** »ñÈ¡×¼ĞÇ(ÆÁÄ»ÖĞĞÄ)µÄÊÀ½ç×ø±êºÍ·½Ïò */
+	/** è·å–å‡†æ˜Ÿ(å±å¹•ä¸­å¿ƒ)çš„ä¸–ç•Œåæ ‡å’Œæ–¹å‘ */
 	FVector2D ViewportSize;
-	if (GEngine && GEngine->GameViewport) {					  // GEngine->GameViewport: µ±Ç°ÓÎÏ·´°¿ÚµÄ¹ÜÀí¶ÔÏó
-		GEngine->GameViewport->GetViewportSize(ViewportSize); // »ñÈ¡µ±Ç°ÓÎÏ·»­ÃæµÄ¿íºÍ¸ß(½á¹û´æÈë²ÎÊıViewportSize)
-		// e.g. ´°¿Ú·Ö±æÂÊÎª 1920 x 1080, Ôò ViewportSize.X = 1920, ViewportSize.Y = 1080
+	if (GEngine && GEngine->GameViewport) {					  // GEngine->GameViewport: å½“å‰æ¸¸æˆçª—å£çš„ç®¡ç†å¯¹è±¡
+		GEngine->GameViewport->GetViewportSize(ViewportSize); // è·å–å½“å‰æ¸¸æˆç”»é¢çš„å®½å’Œé«˜(ç»“æœå­˜å…¥å‚æ•°ViewportSize)
+		// e.g. çª—å£åˆ†è¾¨ç‡ä¸º 1920 x 1080, åˆ™ ViewportSize.X = 1920, ViewportSize.Y = 1080
 	}
-	FVector2D CrosshairLocation(ViewportSize.X / 2.f, ViewportSize.Y / 2.f); // ½« ÆÁÄ»ÖĞĞÄµã ×÷Îª ×¼ĞÇÎ»ÖÃ
+	FVector2D CrosshairLocation(ViewportSize.X / 2.f, ViewportSize.Y / 2.f); // å°† å±å¹•ä¸­å¿ƒç‚¹ ä½œä¸º å‡†æ˜Ÿä½ç½®
 	FVector CrosshairWorldPosition;
 	FVector CrosshairWorldDirection;
-	// DeprojectScreenToWorld(): °Ñ ÆÁÄ»ÉÏµÄ2D×ø±ê ×ª»»³É µ±¶ÔÓ¦3DÊÀ½ç×ø±êºÍ·½Ïò. Èç¹û×ª»»Ê§°Ü, Ôò·µ»Øfalse
+	// DeprojectScreenToWorld(): æŠŠ å±å¹•ä¸Šçš„2Dåæ ‡ è½¬æ¢æˆ å½“å¯¹åº”3Dä¸–ç•Œåæ ‡å’Œæ–¹å‘. å¦‚æœè½¬æ¢å¤±è´¥, åˆ™è¿”å›false
 	bool bScreenToWorld = UGameplayStatics::DeprojectScreenToWorld(
-		UGameplayStatics::GetPlayerController(this, 0), // µ±Ç°Íæ¼Ò(Íæ¼Ò0)¿ØÖÆÆ÷
-		CrosshairLocation,		// ÊäÈë: ÆÁÄ»¶şÎ¬×ø±êµã
-		CrosshairWorldPosition,	// Êä³ö: ÆÁÄ»µã¶ÔÓ¦µÄ"ÊÀ½ç×ø±ê"
-		CrosshairWorldDirection	// Êä³ö: ÆÁÄ»µãÖ¸ÏòµÄ"ÊÀ½ç·½Ïò"(µ¥Î»ÏòÁ¿)
+		UGameplayStatics::GetPlayerController(this, 0), // å½“å‰ç©å®¶(ç©å®¶0)æ§åˆ¶å™¨
+		CrosshairLocation,		// è¾“å…¥: å±å¹•äºŒç»´åæ ‡ç‚¹
+		CrosshairWorldPosition,	// è¾“å‡º: å±å¹•ç‚¹å¯¹åº”çš„"ä¸–ç•Œåæ ‡"
+		CrosshairWorldDirection	// è¾“å‡º: å±å¹•ç‚¹æŒ‡å‘çš„"ä¸–ç•Œæ–¹å‘"(å•ä½å‘é‡)
 	);
-	/** ÏßĞÔ×·×ÙLine Trace */
-	if (bScreenToWorld) { // Èç¹û×ª»»³É¹¦(ÒÑ»ñÈ¡ÆÁÄ»ÖĞĞÄµÄÊÀ½ç×ø±êºÍ·½Ïò)
+	/** çº¿æ€§è¿½è¸ªLine Trace */
+	if (bScreenToWorld) { // å¦‚æœè½¬æ¢æˆåŠŸ(å·²è·å–å±å¹•ä¸­å¿ƒçš„ä¸–ç•Œåæ ‡å’Œæ–¹å‘)
 		FVector Start = CrosshairWorldPosition;
-		FVector End = Start + CrosshairWorldDirection * TRACE_LENGTH; // TRACE_LENGTH: ºê¶¨ÒåµÄÒ»¸ö½Ï´óÊıÖµ, ÓÃÓÚÑÓ³¤TraceÖÕµã
+		FVector End = Start + CrosshairWorldDirection * TRACE_LENGTH; // TRACE_LENGTH: å®å®šä¹‰çš„ä¸€ä¸ªè¾ƒå¤§æ•°å€¼, ç”¨äºå»¶é•¿Traceç»ˆç‚¹
 		GetWorld()->LineTraceSingleByChannel(
-			TraceHitResult, // Line Trace½á¹û
+			TraceHitResult, // Line Traceç»“æœ
 			Start,
 			End,
-			ECC_Visibility  // TraceÊ¹ÓÃµÄÅö×²Í¨µÀ
+			ECC_Visibility  // Traceä½¿ç”¨çš„ç¢°æ’é€šé“
 		);
-		if (!TraceHitResult.bBlockingHit) { // Èç¹û Line Trace Ã»ÓĞÃüÖĞÈÎºÎÄ¿±ê, ½« Ä¿±êµã ÉèÎªTraceÖÕµã
+		if (!TraceHitResult.bBlockingHit) { // å¦‚æœ Line Trace æ²¡æœ‰å‘½ä¸­ä»»ä½•ç›®æ ‡, å°† ç›®æ ‡ç‚¹ è®¾ä¸ºTraceç»ˆç‚¹
 			TraceHitResult.ImpactPoint = End;
 		}
 	}
@@ -386,12 +384,12 @@ void UCombatComponent::SetHUDCrosshairs(float DeltaTime)
 {
 	if (Character == nullptr || Character->GetController() == nullptr) return;
 
-	/* ´æ´¢ Controller ºÍ HUD µÄÖ¸Õë, ±ÜÃâÃ¿Ö¡µ÷ÓÃÊ±·´¸´¶ÁÈ¡ */
+	/* å­˜å‚¨ Controller å’Œ HUD çš„æŒ‡é’ˆ, é¿å…æ¯å¸§è°ƒç”¨æ—¶åå¤è¯»å– */
 	Controller = (Controller == nullptr ? Cast<ABaseCharacterPlayerController>(Character->GetController()) : Controller);
 	if (Controller) {
 		HUD = (HUD == nullptr ? Cast<ABaseCharacterHUD>(Controller->GetHUD()) : HUD);
 		if (HUD) {
-			/* ÉèÖÃÃ¿Ö¡ÒªÏÔÊ¾µÄ×¼ĞÇÎÆÀí */
+			/* è®¾ç½®æ¯å¸§è¦æ˜¾ç¤ºçš„å‡†æ˜Ÿçº¹ç† */
 			FHUDPackage HUDPackage;
 			if (EquippedWeapon) {
 				HUDPackage.CrosshairsCenter = EquippedWeapon->CrosshairsCenter;
@@ -400,35 +398,35 @@ void UCombatComponent::SetHUDCrosshairs(float DeltaTime)
 				HUDPackage.CrosshairsTop = EquippedWeapon->CrosshairsTop;
 				HUDPackage.CrosshairsBottom = EquippedWeapon->CrosshairsBottom;
 			}
-			else { // Î´×°±¸ÎäÆ÷, ²»ÏÔÊ¾×¼ĞÇ
+			else { // æœªè£…å¤‡æ­¦å™¨, ä¸æ˜¾ç¤ºå‡†æ˜Ÿ
 				HUDPackage.CrosshairsCenter = nullptr;
 				HUDPackage.CrosshairsLeft = nullptr;
 				HUDPackage.CrosshairsRight = nullptr;
 				HUDPackage.CrosshairsTop = nullptr;
 				HUDPackage.CrosshairsBottom = nullptr;
 			}
-			/** ¼ÆËã×¼ĞÇÀ©É¢Öµ: ÊÜ½ÇÉ«ÒÆ¶¯ËÙ¶È¡¢ÊÇ·ñÔÚ¿ÕÖĞ¡¢ÊÇ·ñÃé×¼¡¢ÊÇ·ñÉä»÷Ó°Ïì */
-			// ÒÆ¶¯ËÙ¶È¶Ô×¼ĞÇÀ©É¢µÄÓ°Ïì: ½«µ±Ç°Ë®Æ½ËÙ¶ÈÓ³Éäµ½[0, 2], ËÙ¶ÈÔ½¿ì, CrosshairVelocityFactorÔ½´ó, ×¼ĞÇÀ©É¢Ô½Ã÷ÏÔ
+			/** è®¡ç®—å‡†æ˜Ÿæ‰©æ•£å€¼: å—è§’è‰²ç§»åŠ¨é€Ÿåº¦ã€æ˜¯å¦åœ¨ç©ºä¸­ã€æ˜¯å¦ç„å‡†ã€æ˜¯å¦å°„å‡»å½±å“ */
+			// ç§»åŠ¨é€Ÿåº¦å¯¹å‡†æ˜Ÿæ‰©æ•£çš„å½±å“: å°†å½“å‰æ°´å¹³é€Ÿåº¦æ˜ å°„åˆ°[0, 2], é€Ÿåº¦è¶Šå¿«, CrosshairVelocityFactorè¶Šå¤§, å‡†æ˜Ÿæ‰©æ•£è¶Šæ˜æ˜¾
 			FVector2D WalkSpeedRange(0.f, Character->GetCharacterMovement()->MaxWalkSpeed);
 			FVector2D VelocityMultiplierRange(0.f, 2.f);
 			FVector Velocity = Character->GetVelocity();
 			Velocity.Z = 0.f;
 			CrosshairVelocityFactor = FMath::GetMappedRangeValueClamped(WalkSpeedRange, VelocityMultiplierRange, Velocity.Size());
-			// ¿ÕÖĞ×´Ì¬¶Ô×¼ĞÇÀ©É¢µÄÓ°Ïì
+			// ç©ºä¸­çŠ¶æ€å¯¹å‡†æ˜Ÿæ‰©æ•£çš„å½±å“
 			if (Character->GetCharacterMovement()->IsFalling()) {
 				CrosshairInAirFactor = FMath::FInterpTo(CrosshairInAirFactor, 2.25f, DeltaTime, 2.25f);
 			}
 			else {
 				CrosshairInAirFactor = FMath::FInterpTo(CrosshairInAirFactor, 0.f, DeltaTime, 30.f);
 			}
-			// Ãé×¼×´Ì¬¶Ô×¼ĞÇÀ©É¢µÄÓ°Ïì: Ãé×¼Ê±×¼ĞÇÖğ½¥ÊÕËõ
+			// ç„å‡†çŠ¶æ€å¯¹å‡†æ˜Ÿæ‰©æ•£çš„å½±å“: ç„å‡†æ—¶å‡†æ˜Ÿé€æ¸æ”¶ç¼©
 			if (bAiming) {
 				CrosshairAimFactor = FMath::FInterpTo(CrosshairAimFactor, 1.f, DeltaTime, 30.f);
 			}
 			else {
 				CrosshairAimFactor = FMath::FInterpTo(CrosshairAimFactor, 0.f, DeltaTime, 30.f);
 			}
-			// Éä»÷¶Ô×¼ĞÇÀ©É¢µÄÓ°Ïì: ¿ª»ğÊ±½« CrosshairShootingFactor ÉèÖÃÎªÒ»¸ö½Ï´óµÄÖµ, ·ñÔòÃ¿Ö¡ÈÃ¸ÃÖµÆ½»¬»Ö¸´µ½0
+			// å°„å‡»å¯¹å‡†æ˜Ÿæ‰©æ•£çš„å½±å“: å¼€ç«æ—¶å°† CrosshairShootingFactor è®¾ç½®ä¸ºä¸€ä¸ªè¾ƒå¤§çš„å€¼, å¦åˆ™æ¯å¸§è®©è¯¥å€¼å¹³æ»‘æ¢å¤åˆ°0
 			CrosshairShootingFactor = FMath::FInterpTo(CrosshairShootingFactor, 0.f, DeltaTime, 5.f);
 
 			HUDPackage.CrosshairSpread = 0.5f + CrosshairVelocityFactor + CrosshairInAirFactor - CrosshairAimFactor + CrosshairShootingFactor;
@@ -441,16 +439,16 @@ void UCombatComponent::InterpFOV(float DeltaTime)
 {
 	if (EquippedWeapon == nullptr) return;
 
-	/** FMath::FInterpTo(Current, Target, DeltaTime, InterpSpeed): ÈÃÒ»¸ö floatÖµ ´Ó µ±Ç°ÖµCurrent, Æ½»¬µØ¿¿½üÄ¿±êÖµTarget */
-	if (bAiming) { // Ãé×¼Ê±, ËõĞ¡FOV
+	/** FMath::FInterpTo(Current, Target, DeltaTime, InterpSpeed): è®©ä¸€ä¸ª floatå€¼ ä» å½“å‰å€¼Current, å¹³æ»‘åœ°é è¿‘ç›®æ ‡å€¼Target */
+	if (bAiming) { // ç„å‡†æ—¶, ç¼©å°FOV
 		CurrentFOV = FMath::FInterpTo(CurrentFOV, EquippedWeapon->GetZoomedFOV(), DeltaTime, EquippedWeapon->GetZoomInterpSpeed());
 	}
-	else {	// Î´Ãé×¼, FOV»Ö¸´Ä¬ÈÏÖµ
+	else {	// æœªç„å‡†, FOVæ¢å¤é»˜è®¤å€¼
 		CurrentFOV = FMath::FInterpTo(CurrentFOV, DefaultFOV, DeltaTime, ZoomInterpSpeed);
 	}
 
 	if (Character && Character->GetFollowCamera()) {
-		Character->GetFollowCamera()->SetFieldOfView(CurrentFOV); // Ëõ·Å Camera µÄ FOV
+		Character->GetFollowCamera()->SetFieldOfView(CurrentFOV); // ç¼©æ”¾ Camera çš„ FOV
 	}
 }
 
@@ -464,7 +462,7 @@ void UCombatComponent::StartFireTimer()
 	if (EquippedWeapon == nullptr || Character == nullptr) return;
 
 	if (Character) {
-		// ¸ø FireTimer ×¢²áÒ»¸ö¼ÆÊ±Æ÷, µÈ FireDelay Ãëºó, ÔÚ µ±Ç°¶ÔÏó(this) ÉÏµ÷ÓÃ FireTimerFinished()
+		// ç»™ FireTimer æ³¨å†Œä¸€ä¸ªè®¡æ—¶å™¨, ç­‰ FireDelay ç§’å, åœ¨ å½“å‰å¯¹è±¡(this) ä¸Šè°ƒç”¨ FireTimerFinished()
 		Character->GetWorldTimerManager().SetTimer(FireTimer, this, &UCombatComponent::FireTimerFinished, EquippedWeapon->FireDelay);
 	}
 }
@@ -474,10 +472,10 @@ void UCombatComponent::FireTimerFinished()
 	if (EquippedWeapon == nullptr) return;
 
 	bCanFire = true;
-	if (bFireButtonPressed && EquippedWeapon->bAutomatic) { // Èç¹û¿ª»ğ¼üÈÔÈ»±»°´ÏÂ ÇÒ WeaponÖ§³ÖÁ¬·¢¹¦ÄÜ
+	if (bFireButtonPressed && EquippedWeapon->bAutomatic) { // å¦‚æœå¼€ç«é”®ä»ç„¶è¢«æŒ‰ä¸‹ ä¸” Weaponæ”¯æŒè¿å‘åŠŸèƒ½
 		Fire();
 	}
-	/* ×Ô¶¯»»µ¯: Èç¹û¿ª»ğ½áÊøºó, WeaponÒÑÃ»ÓĞ×Óµ¯, Ö´ĞĞReloading() */
+	/* è‡ªåŠ¨æ¢å¼¹: å¦‚æœå¼€ç«ç»“æŸå, Weaponå·²æ²¡æœ‰å­å¼¹, æ‰§è¡ŒReloading() */
 	if (EquippedWeapon->IsMagEmpty()) {
 		Reloading();
 	}
@@ -493,8 +491,8 @@ void UCombatComponent::OnRep_CarriedAmmo()
 
 void UCombatComponent::InitializeCarriedAmmo()
 {
-	// TMap::Emplace(Key, Value) Óë TMap::Add(Key, Value) ¶¼ÓÃÓÚÌí¼Ó»ò¸üĞÂ¼üÖµ¶Ô
-	// Emplace() µÄÌØµãÊÇ³¢ÊÔÖ±½ÓÔÚÈİÆ÷ÄÚ²¿¹¹Ôì ¼üÖµ¶Ô(Key, Value), ¼õÉÙÁÙÊ±¶ÔÏóµÄ´´½¨
+	// TMap::Emplace(Key, Value) ä¸ TMap::Add(Key, Value) éƒ½ç”¨äºæ·»åŠ æˆ–æ›´æ–°é”®å€¼å¯¹
+	// Emplace() çš„ç‰¹ç‚¹æ˜¯å°è¯•ç›´æ¥åœ¨å®¹å™¨å†…éƒ¨æ„é€  é”®å€¼å¯¹(Key, Value), å‡å°‘ä¸´æ—¶å¯¹è±¡çš„åˆ›å»º
 	CarriedAmmoMap.Emplace(EWeaponType::EWT_AssultRifle, StartingARAmmo);
 	CarriedAmmoMap.Emplace(EWeaponType::EWT_RocketLauncher, StartingRocketAmmo);
 }
@@ -502,8 +500,8 @@ void UCombatComponent::InitializeCarriedAmmo()
 /*
 void UCombatComponent::OnRep_EquippedWeapon()
 {
-	// ²»Í¬¸´ÖÆÊôĞÔ¶ÔÓ¦µÄ OnRep »Øµ÷Ö®¼äÃ»ÓĞÈ·¶¨Ö´ĞĞË³Ğò£¬¿Í»§¶ËµÄ»Øµ÷Ë³ĞòÓë·şÎñÆ÷ĞŞ¸ÄË³Ğò¡¢ÊôĞÔÉùÃ÷Ë³Ğò¾ùÃ»ÓĞ¿É¿¿¹ØÏµ
-	// ·şÎñÆ÷²úÉúµÄ WeaponState ºÍ Attachment Í¬²½ÒÀÈ»»áµ½´ï¿Í»§¶Ë¡£OnRep_EquippedWeapon() Ö»ÊÇ¶îÍâÖ´ĞĞÒ»´Î±¾µØ×´Ì¬Ğ£Õı
+	// ä¸åŒå¤åˆ¶å±æ€§å¯¹åº”çš„ OnRep å›è°ƒä¹‹é—´æ²¡æœ‰ç¡®å®šæ‰§è¡Œé¡ºåºï¼Œå®¢æˆ·ç«¯çš„å›è°ƒé¡ºåºä¸æœåŠ¡å™¨ä¿®æ”¹é¡ºåºã€å±æ€§å£°æ˜é¡ºåºå‡æ²¡æœ‰å¯é å…³ç³»
+	// æœåŠ¡å™¨äº§ç”Ÿçš„ WeaponState å’Œ Attachment åŒæ­¥ä¾ç„¶ä¼šåˆ°è¾¾å®¢æˆ·ç«¯ã€‚OnRep_EquippedWeapon() åªæ˜¯é¢å¤–æ‰§è¡Œä¸€æ¬¡æœ¬åœ°çŠ¶æ€æ ¡æ­£
 	if (Character && EquippedWeapon) {
 		EquippedWeapon->SetWeaponState(EWeaponState::EWS_Equipped);
 		const USkeletalMeshSocket* HandSocket = Character->GetMesh()->GetSocketByName(FName("RightHandSocket"));
@@ -511,7 +509,7 @@ void UCombatComponent::OnRep_EquippedWeapon()
 			HandSocket->AttachActor(EquippedWeapon, Character->GetMesh());
 		}
 	}
-	// ²¥·Å×°±¸ÒôĞ§
+	// æ’­æ”¾è£…å¤‡éŸ³æ•ˆ
 	if (EquippedWeapon->EquipSound) {
 		UGameplayStatics::PlaySoundAtLocation(this, EquippedWeapon->EquipSound, Character->GetActorLocation());
 	}
