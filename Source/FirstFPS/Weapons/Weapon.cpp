@@ -13,19 +13,19 @@
 AWeapon::AWeapon()
 {
 	PrimaryActorTick.bCanEverTick = false;
-	bReplicates = true; // ²ÎÓëÍøÂç¸´ÖÆ
+	bReplicates = true; // å‚ä¸ç½‘ç»œå¤åˆ¶
 
 	WeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
 	SetRootComponent(WeaponMesh);
-	// ³õÊ¼½×¶Î(Î´Ê°È¡), Weapon²»²ÎÓëÅö×²
+	// åˆå§‹é˜¶æ®µ(æœªæ‹¾å–), Weaponä¸å‚ä¸ç¢°æ’
 	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision); 
-	// Ê°È¡ºó, ºöÂÔ¶Ô ³ÖÓĞ½ÇÉ«(Pawn) µÄÅö×²
+	// æ‹¾å–å, å¿½ç•¥å¯¹ æŒæœ‰è§’è‰²(Pawn) çš„ç¢°æ’
 	WeaponMesh->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Block);
 	WeaponMesh->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Ignore);
 
 	AreaSphere = CreateDefaultSubobject<USphereComponent>(TEXT("AreaSphere"));
 	AreaSphere->SetupAttachment(RootComponent);
-	/** AreaSphereÓÃÓÚ"¼ì²âActor¿¿½üWeaponÊ±´¥·¢Ê°È¡Ïà¹ØÂß¼­". µ«½öÔÚServer´¦Àí, ClinetÖ»¸ºÔğÌá½»²Ù×÷ÒâÍ¼ºÍ´¦Àí±¾µØ±íÏÖ */
+	/** AreaSphereç”¨äº"æ£€æµ‹Actoré è¿‘Weaponæ—¶è§¦å‘æ‹¾å–ç›¸å…³é€»è¾‘". ä½†ä»…åœ¨Serverå¤„ç†, Clinetåªè´Ÿè´£æäº¤æ“ä½œæ„å›¾å’Œå¤„ç†æœ¬åœ°è¡¨ç° */
 	AreaSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	AreaSphere->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Ignore);
 
@@ -40,9 +40,9 @@ void AWeapon::BeginPlay()
 	if (PickupWidget) {
 		PickupWidget->SetVisibility(false);
 	}
-	/** ÔÚ¶àÈËÓÎÏ·ÖĞ, ·²ÊÇ»áÓ°Ïì¹«¹²ÓÎÏ·×´Ì¬µÄÂß¼­, ¶¼Ó¦ÓÉServer×÷ÎªÈ¨Íş¶Ë½øĞĞÑéÖ¤¡¢Ö´ĞĞºÍÍ¬²½ */
+	/** åœ¨å¤šäººæ¸¸æˆä¸­, å‡¡æ˜¯ä¼šå½±å“å…¬å…±æ¸¸æˆçŠ¶æ€çš„é€»è¾‘, éƒ½åº”ç”±Serverä½œä¸ºæƒå¨ç«¯è¿›è¡ŒéªŒè¯ã€æ‰§è¡Œå’ŒåŒæ­¥ */
 	if (HasAuthority()) {
-		// ÔÚ Server¶Ë ¼ì²âActorÊÇ·ñ¿¿½üWeapon (½öÔÚServer¶ËÊ¹ÓÃPickAreaSphere)
+		// åœ¨ Serverç«¯ æ£€æµ‹Actoræ˜¯å¦é è¿‘Weapon (ä»…åœ¨Serverç«¯ä½¿ç”¨PickAreaSphere)
 		AreaSphere->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 		AreaSphere->SetCollisionResponseToChannel(ECollisionChannel::ECC_Pawn, ECollisionResponse::ECR_Overlap);
 		AreaSphere->OnComponentBeginOverlap.AddDynamic(this, &AWeapon::OnSphereOverlap);
@@ -68,7 +68,7 @@ void AWeapon::OnSphereEndOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 
 void AWeapon::OnPingTooHigh(bool bPingTooHigh)
 {
-	bUseServerSideRewind = !bPingTooHigh; // ÑÓ³Ù¹ı¸ß, ½ûÓÃ·şÎñÆ÷»ØËİ£¡
+	bUseServerSideRewind = !bPingTooHigh; // å»¶è¿Ÿè¿‡é«˜, ç¦ç”¨æœåŠ¡å™¨å›æº¯ï¼
 }
 
 void AWeapon::Tick(float DeltaTime)
@@ -108,7 +108,7 @@ void AWeapon::OnWeaponStateSet()
 
 void AWeapon::OnRep_WeaponState()
 {
-	/* P.S. ClientsÎŞĞè´¦Àí SphereComponent µÄÅö×²¼ì²â */
+	/* P.S. Clientsæ— éœ€å¤„ç† SphereComponent çš„ç¢°æ’æ£€æµ‹ */
 	OnWeaponStateSet();
 }
 
@@ -121,9 +121,9 @@ void AWeapon::OnEquipped()
 	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	WeaponOnwerCharcter = (WeaponOnwerCharcter == nullptr ? Cast<ABaseCharacter>(GetOwner()) : WeaponOnwerCharcter);
-	if (WeaponOnwerCharcter && bUseServerSideRewind) { // Ğë¿ªÆô"·şÎñÆ÷»ØËİ"
+	if (WeaponOnwerCharcter && bUseServerSideRewind) { // é¡»å¼€å¯"æœåŠ¡å™¨å›æº¯"
 		WeaponOnwerController = (WeaponOnwerController == nullptr ? Cast<ABaseCharacterPlayerController>(WeaponOnwerCharcter->GetController()) : WeaponOnwerController);
-		if (WeaponOnwerController && HasAuthority() && !WeaponOnwerController->HighPingDelegate.IsBound()) { // Èç¹ûÎ´°ó¶¨»Øµ÷º¯Êı, Ìí¼Ó
+		if (WeaponOnwerController && HasAuthority() && !WeaponOnwerController->HighPingDelegate.IsBound()) { // å¦‚æœæœªç»‘å®šå›è°ƒå‡½æ•°, æ·»åŠ 
 			WeaponOnwerController->HighPingDelegate.AddDynamic(this, &AWeapon::OnPingTooHigh);
 		}
 	}
@@ -140,7 +140,7 @@ void AWeapon::OnEquippedSecondary()
 	WeaponOnwerCharcter = (WeaponOnwerCharcter == nullptr ? Cast<ABaseCharacter>(GetOwner()) : WeaponOnwerCharcter);
 	if (WeaponOnwerCharcter) {
 		WeaponOnwerController = (WeaponOnwerController == nullptr ? Cast<ABaseCharacterPlayerController>(WeaponOnwerCharcter->GetController()) : WeaponOnwerController);
-		if (WeaponOnwerController && HasAuthority() && WeaponOnwerController->HighPingDelegate.IsBound()) { // Èç¹ûÒÑ°ó¶¨»Øµ÷º¯Êı, É¾È¥
+		if (WeaponOnwerController && HasAuthority() && WeaponOnwerController->HighPingDelegate.IsBound()) { // å¦‚æœå·²ç»‘å®šå›è°ƒå‡½æ•°, åˆ å»
 			WeaponOnwerController->HighPingDelegate.RemoveDynamic(this, &AWeapon::OnPingTooHigh);
 		}
 	}
@@ -149,16 +149,16 @@ void AWeapon::OnEquippedSecondary()
 void AWeapon::OnDropped()
 {
 	if (HasAuthority()) {
-		AreaSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly); // ¶ªÆúµÄWeapon¿ÉÒÔ±»Íæ¼ÒÖØĞÂÊ°È¡
+		AreaSphere->SetCollisionEnabled(ECollisionEnabled::QueryOnly); // ä¸¢å¼ƒçš„Weaponå¯ä»¥è¢«ç©å®¶é‡æ–°æ‹¾å–
 	}
-	WeaponMesh->SetSimulatePhysics(true); // ÎïÀíÄ£Äâ: ×é¼şµÄÎ»ÖÃºÍĞı×ªÊÜÎïÀíÒıÇæÓ°Ïì
-	WeaponMesh->SetEnableGravity(true);   // ÖØÁ¦Ó°Ïì: ÎïÌåÔÚ½øĞĞÎïÀíÄ£ÄâÊ±£¬»áÊÜµ½ÊÀ½çÖØÁ¦²¢ÏòÏÂ×¹Âä
-	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); // WeaponMesh²ÎÓë¼ì²âºÍÎïÀíÅö×²
+	WeaponMesh->SetSimulatePhysics(true); // ç‰©ç†æ¨¡æ‹Ÿ: ç»„ä»¶çš„ä½ç½®å’Œæ—‹è½¬å—ç‰©ç†å¼•æ“å½±å“
+	WeaponMesh->SetEnableGravity(true);   // é‡åŠ›å½±å“: ç‰©ä½“åœ¨è¿›è¡Œç‰©ç†æ¨¡æ‹Ÿæ—¶ï¼Œä¼šå—åˆ°ä¸–ç•Œé‡åŠ›å¹¶å‘ä¸‹å è½
+	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics); // WeaponMeshå‚ä¸æ£€æµ‹å’Œç‰©ç†ç¢°æ’
 
 	WeaponOnwerCharcter = (WeaponOnwerCharcter == nullptr ? Cast<ABaseCharacter>(GetOwner()) : WeaponOnwerCharcter);
 	if (WeaponOnwerCharcter) {
 		WeaponOnwerController = (WeaponOnwerController == nullptr ? Cast<ABaseCharacterPlayerController>(WeaponOnwerCharcter->GetController()) : WeaponOnwerController);
-		if (WeaponOnwerController && HasAuthority() && WeaponOnwerController->HighPingDelegate.IsBound()) { // Èç¹ûÒÑ°ó¶¨»Øµ÷º¯Êı, É¾È¥
+		if (WeaponOnwerController && HasAuthority() && WeaponOnwerController->HighPingDelegate.IsBound()) { // å¦‚æœå·²ç»‘å®šå›è°ƒå‡½æ•°, åˆ å»
 			WeaponOnwerController->HighPingDelegate.RemoveDynamic(this, &AWeapon::OnPingTooHigh);
 		}
 	}
@@ -166,16 +166,16 @@ void AWeapon::OnDropped()
 
 void AWeapon::SpendRound()
 {
-	/** SpendRound() ËäÈ»ÔÚClientºÍServer¶¼»áµ÷ÓÃ, µ«ËüÃÇ²Ù×÷µÄÊÇ¸÷×Ô»úÆ÷ÉÏµÄWeapon¸±±¾ */
-	Ammo = FMath::Clamp(Ammo - 1, 0, MagCapacity); // µ¯Ò©Êı¼õÒ»  
-	SetHUDAmmo();								   // ¸üĞÂHUDµ¯Ò©Êı
+	/** SpendRound() è™½ç„¶åœ¨Clientå’ŒServeréƒ½ä¼šè°ƒç”¨, ä½†å®ƒä»¬æ“ä½œçš„æ˜¯å„è‡ªæœºå™¨ä¸Šçš„Weaponå‰¯æœ¬ */
+	Ammo = FMath::Clamp(Ammo - 1, 0, MagCapacity); // å¼¹è¯æ•°å‡ä¸€  
+	SetHUDAmmo();								   // æ›´æ–°HUDå¼¹è¯æ•°
 
-	if (HasAuthority()) {		// Èç¹ûÎ»ÓÚServer
-		ClientUpdateAmmo(Ammo); /* ·şÎñÆ÷Ğ£Õı */
+	if (HasAuthority()) {		// å¦‚æœä½äºServer
+		ClientUpdateAmmo(Ammo); /* æœåŠ¡å™¨æ ¡æ­£ */
 	}
 	else {
-		/* ¸ÕÍê³ÉÁËÒ»´ÎÉä»÷, µ«ServerµÄÏìÓ¦»¹Î´ËÍ´ï */
-		++Sequence;	// Èç¹ûÎ»ÓÚ ±¾µØClient, ÉĞÎ´´¦ÀíµÄµ¯Ò©ÇëÇóÊıÁ¿Ôö¼Ó
+		/* åˆšå®Œæˆäº†ä¸€æ¬¡å°„å‡», ä½†Serverçš„å“åº”è¿˜æœªé€è¾¾ */
+		++Sequence;	// å¦‚æœä½äº æœ¬åœ°Client, å°šæœªå¤„ç†çš„å¼¹è¯è¯·æ±‚æ•°é‡å¢åŠ 
 	}
 }
 
@@ -183,8 +183,8 @@ void AWeapon::ClientUpdateAmmo_Implementation(int32 ServerAmmo)
 {
 	if (HasAuthority()) return;
 	Ammo = ServerAmmo;
-	--Sequence; // Î´Í¬²½´ÎÊı - 1 (ÒÑÍ¬²½Ò»Ìõ´ı´¦ÀíµÄ·şÎñÆ÷ÇëÇó)
-	Ammo -= Sequence; /* °´ÒÑ·¢ËÍµ«Î´È·ÈÏµÄÇëÇóÊıÁ¿ĞŞÕı */
+	--Sequence; // æœªåŒæ­¥æ¬¡æ•° - 1 (å·²åŒæ­¥ä¸€æ¡å¾…å¤„ç†çš„æœåŠ¡å™¨è¯·æ±‚)
+	Ammo -= Sequence; /* æŒ‰å·²å‘é€ä½†æœªç¡®è®¤çš„è¯·æ±‚æ•°é‡ä¿®æ­£ */
 	SetHUDAmmo();
 }
 
@@ -192,7 +192,7 @@ void AWeapon::AddAmmo(int32 AmmoToAdd)
 {
 	Ammo = FMath::Clamp(Ammo + AmmoToAdd, 0, MagCapacity);
 	SetHUDAmmo();
-	ClientAddAmmo(AmmoToAdd); // AddAmmo() Ö»ÔÚServerÖĞµ÷ÓÃ, Òò´ËÖ±½Ó´¥·¢ ÏàÓ¦Client RPC ¼´¿É
+	ClientAddAmmo(AmmoToAdd); // AddAmmo() åªåœ¨Serverä¸­è°ƒç”¨, å› æ­¤ç›´æ¥è§¦å‘ ç›¸åº”Client RPC å³å¯
 }
 
 void AWeapon::ClientAddAmmo_Implementation(int32 AmmoToAdd)
@@ -208,7 +208,7 @@ void AWeapon::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeP
 	Super::GetLifetimeReplicatedProps(OutLifetimeProps);
 
 	DOREPLIFETIME(AWeapon, WeaponState);
-	// ÈÃ AWeapon ÖĞµÄ bUseServerSideRewind ²ÎÓëÍøÂç¸´ÖÆ, µ«Ö»¸´ÖÆ¸ø¸ÃWeaponµÄOwner [³ÖÓĞ¸ÃWeaponµÄCharacter]
+	// è®© AWeapon ä¸­çš„ bUseServerSideRewind å‚ä¸ç½‘ç»œå¤åˆ¶, ä½†åªå¤åˆ¶ç»™è¯¥Weaponçš„Owner [æŒæœ‰è¯¥Weaponçš„Character]
 	DOREPLIFETIME_CONDITION(AWeapon, bUseServerSideRewind, COND_OwnerOnly);
 }
 
@@ -222,7 +222,7 @@ void AWeapon::OnRep_Owner()
 	else {
 		WeaponOnwerCharcter = (WeaponOnwerCharcter == nullptr ? Cast<ABaseCharacter>(Owner) : WeaponOnwerCharcter);
 		if (WeaponOnwerCharcter && WeaponOnwerCharcter->GetEquippedWeapon() && WeaponOnwerCharcter->GetEquippedWeapon() == this) {
-			/* ½öÔÚ Weapon Îª Characterµ±Ç°ÊÖ³ÖÎäÆ÷ Ê±, ²Å¸üĞÂ HUDAmmo (·ñÔò¸±ÎäÆ÷µÄAmmo»á´íÎóÏÔÊ¾ÔÚHUDÖĞ) */
+			/* ä»…åœ¨ Weapon ä¸º Characterå½“å‰æ‰‹æŒæ­¦å™¨ æ—¶, æ‰æ›´æ–° HUDAmmo (å¦åˆ™å‰¯æ­¦å™¨çš„Ammoä¼šé”™è¯¯æ˜¾ç¤ºåœ¨HUDä¸­) */
 			SetHUDAmmo();
 		}
 	}
@@ -242,19 +242,17 @@ void AWeapon::SetHUDAmmo()
 void AWeapon::Fire(const FVector& HitTarget)
 {
 	if (FireAnimation) {
-		WeaponMesh->PlayAnimation(FireAnimation, false); // µÚ¶ş¸ö²ÎÊıbool bLooping ±íÊ¾"ÊÇ·ñÑ­»·²¥·Å¶¯»­"
+		WeaponMesh->PlayAnimation(FireAnimation, false); // ç¬¬äºŒä¸ªå‚æ•°bool bLooping è¡¨ç¤º"æ˜¯å¦å¾ªç¯æ’­æ”¾åŠ¨ç”»"
 	}
-	if (HasAuthority()) {
-		SpendRound(); // Ö»ÓĞ Server ²ÅÄÜ´¦Àí µ¯Ò©ÏûºÄ
-	}
+	SpendRound();
 }
 
 void AWeapon::Dropped()
 {
-	SetWeaponState(EWeaponState::EWS_Dropped); // ÊôĞÔ¸´ÖÆ
+	SetWeaponState(EWeaponState::EWS_Dropped); // å±æ€§å¤åˆ¶
 	FDetachmentTransformRules DetachRules(EDetachmentRule::KeepWorld, true);
-	// ½â³ı¸½×ÅÊ±µÄTransform´¦Àí¹æÔò: KeepWorld±íÊ¾×é¼şÓë¸¸×é¼ş½â³ı¸½×ÅÊ±, ±£³Öµ±Ç°µÄÊÀ½ç×ø±ê±ä»»²»±ä
-	WeaponMesh->DetachFromComponent(DetachRules); // ½â³ıµ±Ç°×é¼şÓë¸¸×é¼şÖ®¼äµÄ¸½×Å¹ØÏµ
+	// è§£é™¤é™„ç€æ—¶çš„Transformå¤„ç†è§„åˆ™: KeepWorldè¡¨ç¤ºç»„ä»¶ä¸çˆ¶ç»„ä»¶è§£é™¤é™„ç€æ—¶, ä¿æŒå½“å‰çš„ä¸–ç•Œåæ ‡å˜æ¢ä¸å˜
+	WeaponMesh->DetachFromComponent(DetachRules); // è§£é™¤å½“å‰ç»„ä»¶ä¸çˆ¶ç»„ä»¶ä¹‹é—´çš„é™„ç€å…³ç³»
 	SetOwner(nullptr);
 	WeaponOnwerCharcter = nullptr;
 	WeaponOnwerController = nullptr;
